@@ -15,6 +15,8 @@ public final class Keys {
         if (sc >= 4 && sc <= 29) return 'a' + (sc - 4);
         if (sc >= 30 && sc <= 38) return '1' + (sc - 30);
         if (sc == 39) return '0';
+        if (sc >= 89 && sc <= 97) return '1' + (sc - 89);
+        if (sc == 98) return '0';
         if (sc >= 58 && sc <= 69) return Goome.K_F1 + (sc - 58);
         switch (sc) {
             case 40:
@@ -34,6 +36,11 @@ public final class Keys {
             case 54: return ',';
             case 55: return '.';
             case 56: return '/';
+            case 84: return '/';
+            case 85: return '*';
+            case 86: return '-';
+            case 87: return '+';
+            case 99: return '.';
             case 73: return Goome.K_INSERT;
             case 74: return Goome.K_HOME;
             case 75: return Goome.K_PGUP;
@@ -61,6 +68,7 @@ public final class Keys {
         if (k >= 65 && k <= 90) return 'a' + (k - 65);
         if (k >= 32 && k < 127) return k;
         if (k >= 290 && k <= 301) return Goome.K_F1 + (k - 290);
+        if (k >= 320 && k <= 329) return '0' + (k - 320);
         switch (k) {
             case 256: return Goome.K_ESC;
             case 257:
@@ -77,6 +85,11 @@ public final class Keys {
             case 267: return Goome.K_PGDN;
             case 268: return Goome.K_HOME;
             case 269: return Goome.K_END;
+            case 330: return '.';
+            case 331: return '/';
+            case 332: return '*';
+            case 333: return '-';
+            case 334: return '+';
             default: return 0;
         }
     }

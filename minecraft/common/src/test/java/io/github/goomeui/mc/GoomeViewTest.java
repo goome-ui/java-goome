@@ -162,6 +162,24 @@ class GoomeViewTest {
         assertEquals(Goome.ALT | Goome.SUPER, Keys.sdlMods(0x0200 | 0x0400));
         assertEquals('g', Keys.glfwKey(71));
         assertEquals(Goome.K_ENTER, Keys.glfwKey(335));
+        for (int i = 0; i < 10; i++) {
+            assertEquals('0' + i, Keys.glfwKey(320 + i));
+            assertEquals('0' + i, Keys.sdlScancode(i == 0 ? 98 : 88 + i));
+        }
+        assertEquals('.', Keys.glfwKey(330));
+        assertEquals('/', Keys.glfwKey(331));
+        assertEquals('*', Keys.glfwKey(332));
+        assertEquals('-', Keys.glfwKey(333));
+        assertEquals('+', Keys.glfwKey(334));
+        assertEquals('/', Keys.sdlScancode(84));
+        assertEquals('*', Keys.sdlScancode(85));
+        assertEquals('-', Keys.sdlScancode(86));
+        assertEquals('+', Keys.sdlScancode(87));
+        assertEquals(Goome.K_ENTER, Keys.sdlScancode(88));
+        assertEquals('.', Keys.sdlScancode(99));
+        assertEquals(0, Keys.sdlScancode(100));
+        assertEquals(0, Keys.glfwKey(336));
+        assertEquals(0, Keys.glfwKey(319));
         assertEquals(Goome.CTRL, Keys.glfwMods(2));
         assertTrue(Keys.printable('a', Goome.SHIFT));
         assertFalse(Keys.printable('a', Goome.CTRL));
