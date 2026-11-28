@@ -2,6 +2,9 @@ package io.github.goomeui;
 
 import static io.github.goomeui.Native.N;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.UncheckedIOException;
 import java.nio.IntBuffer;
 
 /**
@@ -43,6 +46,14 @@ public final class Bitmap implements AutoCloseable {
             return loaded(Native.i(Fn.BITMAP_LOAD_MEM, mem, data.length, b.p), b, "the image bytes");
         } finally {
             N.free(mem);
+        }
+    }
+
+    public static Bitmap load(InputStream in) {
+        try {
+            return fromBytes(in.readAllBytes());
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
         }
     }
 

@@ -9,6 +9,26 @@ import org.junit.jupiter.api.Test;
 
 class FontTest {
     @Test
+    void fromStream() throws Exception {
+        byte[] ttf = T.data("dejavu-sub.ttf");
+        try (Font want = Font.fromBytes(ttf); Font got = Font.load(new java.io.ByteArrayInputStream(ttf))) {
+            assertEquals(want.width("goome!", 20), got.width("goome!", 20));
+            assertTrue(got.width("goome!", 20) > 70);
+        }
+        try (java.io.InputStream in = Files.newInputStream(T.ROOT.resolve("tests/data/dejavu-sub.otf")); Font f = Font.load(in)) {
+            assertTrue(f.lineHeight(20) > 0);
+        }
+        assertThrows(GoomeException.class, () -> Font.load(new java.io.ByteArrayInputStream("nope, not a font".getBytes())));
+        java.io.InputStream broken = new java.io.InputStream() {
+            @Override
+            public int read() throws java.io.IOException {
+                throw new java.io.IOException("gone");
+            }
+        };
+        assertThrows(java.io.UncheckedIOException.class, () -> Font.load(broken));
+    }
+
+    @Test
     void fonts() throws Exception {
         byte[] ttf = T.data("dejavu-sub.ttf"), otf = T.data("dejavu-sub.otf");
         assertThrows(GoomeException.class, () -> Font.fromBytesCopy("nope, not a font".getBytes()));

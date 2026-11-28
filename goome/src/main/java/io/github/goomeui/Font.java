@@ -3,6 +3,9 @@ package io.github.goomeui;
 import static io.github.goomeui.Native.N;
 import static io.github.goomeui.Native.b;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.UncheckedIOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -43,6 +46,14 @@ public final class Font implements AutoCloseable {
         long h = Native.call(Fn.FONT_LOAD_MEM, mem, data.length, 0);
         if (h == 0) N.free(mem);
         return made(h, mem, "thats not a font goome can read");
+    }
+
+    public static Font load(InputStream in) {
+        try {
+            return fromBytes(in.readAllBytes());
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
     }
 
     /** Loads a font from memory and copies the bytes first. */
