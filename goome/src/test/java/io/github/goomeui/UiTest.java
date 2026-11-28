@@ -63,6 +63,41 @@ class UiTest {
     }
 
     @Test
+    void scrollMouseFontIcon() throws Exception {
+        try (Goome g = Goome.open(new Options().backend("test").testScript("screen 400x300 1; 1 hover 50,50; 4 hover 390,290; end 8"));
+            Ui u = g.ui();
+            Font font = Font.fromBytes(T.data("dejavu-sub.ttf"));
+            Bitmap heart = Bitmap.fromArgb(IconTest.iconPx(3), 16, 16)) {
+            u.theme().font(null).animMs(0);
+            Window win = new Window(10, 10, 200, 0);
+            int[] bodies = {0};
+            boolean overWindow = false, overEmpty = true;
+            for (int i = 0; i < 8; i++) {
+                for (Event e : g.events(0)) u.feed(e);
+                if (u.begin(0) == null) continue;
+                if (u.window("w", win, Ui.WIN_MOVE)) {
+                    u.pushFont(font);
+                    u.pushIcon(Icon.CHECK, heart);
+                    u.checkbox("Boxed", true);
+                    u.scroll("list", 60, () -> {
+                        for (int k = 0; k < 20; k++) u.label("row " + k);
+                        bodies[0]++;
+                    });
+                    u.pop(2);
+                    u.scroll("again", 40, () -> u.label("only"));
+                }
+                u.windowEnd();
+                if (i == 2) overWindow = u.wantsMouse();
+                if (i == 6) overEmpty = u.wantsMouse();
+                u.end();
+            }
+            assertEquals(8, bodies[0]);
+            assertTrue(overWindow);
+            assertFalse(overEmpty);
+        }
+    }
+
+    @Test
     void widgets() {
         try (Goome g = Goome.open(new Options().backend("test").testScript("screen 800x600 1; 2 click 60,80; end 6")); Ui u = g.ui()) {
             Theme t = u.theme();
