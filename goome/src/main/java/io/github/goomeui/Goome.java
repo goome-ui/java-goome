@@ -16,7 +16,7 @@ import java.util.Map;
  */
 public final class Goome implements AutoCloseable {
     /** The goome version these bindings were built for. */
-    public static final String VERSION = "0.5.6";
+    public static final String VERSION = "0.5.8";
 
     /** Backend ids for Options.backend. AUTO picks the best one for the system, the others force one. */
     public static final int AUTO = 0, WAYLAND = 1, GNOME = 2, PORTAL = 3, X11 = 4, WIN32 = 5, MACOS = 6, TEST = 7, OFFSCREEN = 8;
@@ -387,6 +387,11 @@ public final class Goome implements AutoCloseable {
         }
     }
 
+    /** Sets the window icon, the pixels get copied. null puts the default back. Throws NotSupported on an overlay or offscreen goome and BadArg for a bitmap over 1024 px a side. */
+    public void icon(Bitmap icon) {
+        check(Native.i(Fn.WINDOW_ICON, h(), icon == null ? 0L : icon.ptr()));
+    }
+
     /** The window title, null in overlay mode. */
     public String title() {
         return mode() == MODE_OVERLAY ? null : monitors().get(0).name;
@@ -401,6 +406,7 @@ public final class Goome implements AutoCloseable {
     /** Sets the window client size, logical px. */
     public void size(int w, int h) {
         check(Native.i(Fn.WINDOW_SIZE, h(), w, h));
+        began++;
     }
 
     /** Resizes a window or an offscreen surface. */
@@ -412,6 +418,7 @@ public final class Goome implements AutoCloseable {
     public void resize(int w, int h, double scale) {
         if (mode() == MODE_OFFSCREEN) check(Native.i(Fn.RESIZE, h(), w, h, b(scale)));
         else size(w, h);
+        began++;
         dirtySeen = -1;
     }
 
@@ -613,11 +620,11 @@ public final class Goome implements AutoCloseable {
 
     /** Writes pixels to a ppm file. Stride is in pixels. */
     public static void savePpm(String path, int[] px, int w, int h, int stride) {
-        int n = h > 0 ? (h - 1) * stride + w : 0;
-        if (px.length < n) throw new IllegalArgumentException("need " + n + " pixels, got " + px.length);
+        long n = h > 0 ? (long) (h - 1) * stride + w : 0;
+        if (w < 0 || h < 0 || stride < w || px.length < n) throw new IllegalArgumentException("need " + n + " pixels for " + w + "x" + h + " stride " + stride + ", got " + px.length);
         try (Scratch s = Scratch.push()) {
             long mem = s.alloc(4L * Math.max(1, n));
-            Native.view(mem, 4L * n).asIntBuffer().put(px, 0, n);
+            Native.view(mem, 4L * n).asIntBuffer().put(px, 0, (int) n);
             savePpm(path, mem, w, h, stride);
         }
     }

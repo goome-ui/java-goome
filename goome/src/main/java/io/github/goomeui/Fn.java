@@ -29,6 +29,7 @@ enum Fn {
     NOW_MS("l"),
     MODE("ip"),
     WINDOW_TITLE("ipp"),
+    WINDOW_ICON("ipp"),
     WINDOW_SIZE("ipii"),
     WINDOW_POS("ipppi"),
     WINDOW_STATE("ipi"),

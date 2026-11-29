@@ -129,14 +129,16 @@ class AnythingTest {
     @Test
     void presetsAndMakeMatchC() {
         assertEquals(KIT_HASH, kit(null));
-        String[] want = {"d064e9fc", "20984a84", "bedf5364", "dc6d4703", "f4f61716", "fd60aa64", "86f84612"};
+        String[] want = {"d064e9fc", "20984a84", "bedf5364", "dc6d4703", "f4f61716", "fd60aa64", "86f84612", "a58277b4"};
         int all = 0x811C9DC5;
         for (int i = 0; i < Theme.PRESET_COUNT; i++) {
             Theme p = Theme.preset(i).fontSize(14);
             String h = kit(p);
             assertEquals(want[i], h, "preset " + i);
+            for (int j = 0; j < i; j++) assertNotEquals(want[j], h, "preset " + i + " looks like " + j);
             all = (all ^ Integer.parseUnsignedInt(h, 16)) * 16777619;
         }
+        assertEquals(8, Theme.PRESET_COUNT);
         assertThrows(IllegalArgumentException.class, () -> Theme.preset(Theme.PRESET_COUNT));
         Theme d = Theme.preset(Theme.PRESET_DARK);
         assertEquals(18, d.checkSize());
@@ -155,7 +157,7 @@ class AnythingTest {
             all = (all ^ Integer.parseUnsignedInt(h, 16)) * 16777619;
         }
         assertEquals(0xFFFFFFFF, p.accentText());
-        assertEquals("315ea656", T.hex(all));
+        assertEquals("025826f2", T.hex(all));
     }
 
     @Test

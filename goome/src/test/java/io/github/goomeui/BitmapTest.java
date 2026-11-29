@@ -57,6 +57,28 @@ class BitmapTest {
     }
 
     @Test
+    void fromStream() throws Exception {
+        byte[] raw = T.data("png-rgb-16-bit.png");
+        try (Bitmap want = Bitmap.fromBytes(raw); Bitmap got = Bitmap.load(new java.io.ByteArrayInputStream(raw))) {
+            assertEquals(want.w(), got.w());
+            assertEquals(want.h(), got.h());
+            assertEquals(T.fnv(want.pixels(), want.w(), want.h(), want.stride()), T.fnv(got.pixels(), got.w(), got.h(), got.stride()));
+        }
+        try (java.io.InputStream in = Files.newInputStream(T.ROOT.resolve("tests/data/qoi.qoi")); Bitmap b = Bitmap.load(in)) {
+            assertEquals(6, b.w());
+            assertEquals(4, b.h());
+        }
+        assertThrows(GoomeException.class, () -> Bitmap.load(new java.io.ByteArrayInputStream("not a picture".getBytes())));
+        java.io.InputStream broken = new java.io.InputStream() {
+            @Override
+            public int read() throws java.io.IOException {
+                throw new java.io.IOException("gone");
+            }
+        };
+        assertThrows(java.io.UncheckedIOException.class, () -> Bitmap.load(broken));
+    }
+
+    @Test
     void errors() throws Exception {
         GoomeException e = assertThrows(GoomeException.NotSupported.class, () -> Bitmap.fromBytes(T.data("jpeg-arithmetic.jpg")));
         assertTrue(e.getMessage().contains("arithmetic"), e.getMessage());

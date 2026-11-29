@@ -25,7 +25,7 @@ public final class Anything {
     static final int RETRO = 0, SOFT = 1, HUD = 2, DENSE = 3, NLOOK = 4;
     static final String[] TABS = {"Play", "Stats", "Gear"};
     static final String[] MODES = {"Story", "Arena", "Sandbox"};
-    static final String[] STARTS = {"theme_make", "Dark", "Light", "Midnight", "Paper", "Mint", "High contrast", "Rose"};
+    static final String[] STARTS = {"theme_make", "Dark", "Light", "Midnight", "Paper", "Mint", "High contrast", "Rose", "Sky"};
     static final String[] CODE = {"Theme t = Theme.make(u.theme(), 0xFF8B5CF6, true, 12);", "u.pushTheme(t);"};
     static final String[] NAMES = {"guest_01", "Mia", "NOVA-7", "render_pass_b"};
 
