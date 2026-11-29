@@ -24,7 +24,7 @@ public final class Theme {
         EASE_BOUNCE = 8;
     /** Presets for preset(int). PRESET_COUNT is how many there are. */
     public static final int PRESET_DARK = 0, PRESET_LIGHT = 1, PRESET_MIDNIGHT = 2, PRESET_PAPER = 3, PRESET_MINT = 4, PRESET_HIGH_CONTRAST = 5,
-        PRESET_ROSE = 6, PRESET_COUNT = 7;
+        PRESET_ROSE = 6, PRESET_SKY = 7, PRESET_COUNT = 8;
     static final Set<String> FONTS = Set.of("font", "font_heading", "font_mono", "font_small");
     private static final Layout L = Layout.THEME;
     private static final Layout S = Layout.SKIN;

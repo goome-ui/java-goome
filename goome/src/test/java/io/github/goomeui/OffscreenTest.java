@@ -170,6 +170,13 @@ class OffscreenTest {
             assertThrows(IllegalArgumentException.class, () -> g.cursor("nope"));
             g.title("renamed");
             assertEquals("renamed", g.title());
+            try (Bitmap icon = Bitmap.fromArgb(new int[16], 4, 4); Bitmap wide = Bitmap.fromArgb(new int[2048], 2048, 1); Bitmap gone = Bitmap.fromArgb(new int[16], 4, 4)) {
+                assertThrows(GoomeException.NotSupported.class, () -> g.icon(icon));
+                assertThrows(GoomeException.NotSupported.class, () -> g.icon(null));
+                assertThrows(GoomeException.BadArg.class, () -> g.icon(wide));
+                gone.close();
+                assertThrows(GoomeException.Gone.class, () -> g.icon(gone));
+            }
         }
     }
 
